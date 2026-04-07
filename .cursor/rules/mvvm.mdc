@@ -1,0 +1,15 @@
+---
+description: MVVM architecture for feature screens
+globs: lib/features/**/*.dart
+alwaysApply: false
+---
+
+# MVVM Architecture
+
+Follow the structure in **ARCHITECTURE.md** at the project root.
+
+- **View** (`view/*_screen.dart`): UI only. Use `ref.watch(xxxViewModelProvider)` and `ref.read(...notifier)` for actions. Keep only local UI state (e.g. `TextEditingController`s). No validation or session logic in the View.
+- **ViewModel** (`view_models/*_view_model.dart`): State class + StateNotifier/Notifier + provider. Hold screen state, validation, and calls to session/API. Expose methods for the View to call.
+- **Model**: Data classes in `models/`; no business logic.
+
+When adding or changing a feature screen, add or update a ViewModel in `view_models/` and keep the screen as a thin View.
